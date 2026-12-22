@@ -1,0 +1,22 @@
+{
+  "file": "portal-stream-opc",
+  "title": {
+    "pt": "Portal Stream · OPC",
+    "en": "Portal Stream · OPC"
+  },
+  "panel": {
+    "pt": "Portal Stream · OPC",
+    "en": "Portal Stream · OPC"
+  },
+  "css": [
+    "css/monitoring.css",
+    "libs/datatables/datatables.min.css",
+    "libs/fancytree/skin-win8/ui.fancytree.min.css",
+    "libs/jquery-contextMenu/jquery.contextMenu.min.css",
+    "css/implantation.css",
+    "css/analyze.css"
+  ],
+  "shared": [
+    "dispositivos/dashboard.js"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "file": "portal-onpremise-mte",
+  "title": {
+    "pt": "Portal OnPremise · MTE",
+    "en": "OnPremise Portal · MTE"
+  },
+  "panel": {
+    "pt": "Portal OnPremise · MTE",
+    "en": "OnPremise Portal · MTE"
+  },
+  "css": [
+    "css/monitoring.css",
+    "css/management.css",
+    "libs/datatables/datatables.min.css",
+    "libs/fancytree/skin-win8/ui.fancytree.min.css",
+    "libs/jquery-contextMenu/jquery.contextMenu.min.css",
+    "css/implantation.css",
+    "css/analyze.css"
+  ],
+  "images": {
+    "ax1": "../../portal/static/img/device-links/topo.png",
+    "ax3": "../../portal/static/img/device-links/axial1.png",
+    "ax2": "../../portal/static/img/device-links/lateral.png",
+    "ax4": "../../portal/static/img/device-links/axial2.png",
+    "ax5": "../../portal/static/img/device-links/vert1.png",
+    "ax6": "../../portal/static/img/device-links/vert2.png",
+    "ax7": "../../portal/static/img/device-links/vert3.png"
+  },
+  "shared": [
+    "_shared/base.js",
+    "_shared/tools.js",
+    "_shared/tree.js",
+    "_shared/mte.js"
+  ]
+}

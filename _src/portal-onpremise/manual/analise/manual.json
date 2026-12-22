@@ -1,0 +1,23 @@
+{
+  "file": "portal-onpremise-analise",
+  "title": {
+    "pt": "Portal OnPremise · Análise",
+    "en": "OnPremise Portal · Analyze"
+  },
+  "panel": {
+    "pt": "Portal OnPremise · Análise",
+    "en": "OnPremise Portal · Analyze"
+  },
+  "css": [
+    "css/analyze.css",
+    "libs/datatables/datatables.min.css",
+    "libs/fancytree/skin-win8/ui.fancytree.min.css",
+    "css/keyboard.css",
+    "css/report.css",
+    "css/management.css"
+  ],
+  "shared": [
+    "_shared/base.js",
+    "_shared/tools.js"
+  ]
+}

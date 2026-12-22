@@ -1,0 +1,14 @@
+{
+  "file": "portal-onpremise-configuracoes",
+  "title": {
+    "pt": "Portal OnPremise · Configurações",
+    "en": "OnPremise Portal · Settings"
+  },
+  "panel": {
+    "pt": "Portal OnPremise · Configurações",
+    "en": "OnPremise Portal · Settings"
+  },
+  "shared": [
+    "_shared/base.js"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "file": "portal-onpremise-analytics",
+  "title": {
+    "pt": "Portal OnPremise · Analytics",
+    "en": "OnPremise Portal · Analytics"
+  },
+  "panel": {
+    "pt": "Portal OnPremise · Analytics",
+    "en": "OnPremise Portal · Analytics"
+  },
+  "css": [
+    "css/common.css",
+    "libs/datatables/datatables.min.css"
+  ],
+  "shared": [
+    "_shared/base.js",
+    "_shared/tools.js",
+    "_shared/plant.js",
+    "_shared/charts.js",
+    "analytics/rows.js"
+  ]
+}

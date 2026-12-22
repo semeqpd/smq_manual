@@ -1,0 +1,14 @@
+{
+  "file": "coletor-722-on-going",
+  "title": { "pt": "Coletor 722", "en": "Collector 722" },
+  "panel": { "pt": "Coletor 722", "en": "Collector 722" },
+  "stage": "device",
+  "three": true,
+  "images": {
+    "login_btn": "img/login_btn.png",
+    "visible": "img/visible.png",
+    "clock": "img/clock.png",
+    "wifi": "img/wifi.png",
+    "cloud_sync": "img/cloud_sync.png"
+  }
+}

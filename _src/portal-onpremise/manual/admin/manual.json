@@ -1,0 +1,7 @@
+{
+  "file": "portal-onpremise-admin",
+  "title": { "pt": "Portal OnPremise · Admin", "en": "OnPremise Portal · Admin" },
+  "panel": { "pt": "Portal OnPremise · Admin", "en": "OnPremise Portal · Admin" },
+  "css": ["css/management.css", "css/analyze.css", "libs/datatables/datatables.min.css", "css/administration.css"],
+  "shared": ["_shared/base.js"]
+}

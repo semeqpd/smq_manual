@@ -1,0 +1,18 @@
+{
+  "file": "portal-stream-dispositivos",
+  "title": {
+    "pt": "Portal Stream · Dispositivos",
+    "en": "Portal Stream · Devices"
+  },
+  "panel": {
+    "pt": "Portal Stream · Dispositivos",
+    "en": "Portal Stream · Devices"
+  },
+  "css": [
+    "css/monitoring.css",
+    "libs/datatables/datatables.min.css"
+  ],
+  "shared": [
+    "dispositivos/dashboard.js"
+  ]
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*FONTS*/
+:root {
+  --bg:#0c113d; --card:#151d57; --card-hi:#1d2770; --line:#2c3672; --edge:#4a5596;
+  --muted:#a9b2d6; --soft:#dde3f7; --amber:#f2b944; --blue:#4f8bff; --green:#22c55e;
+  --f-ui:"Barlow Semi Condensed","Segoe UI",Calibri,sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:100%; height:100%; background:var(--bg); color:#fff; font-family:var(--f-ui); overflow:hidden; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+button:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+
+/* --- the stage: the notebook screen, scaled to fit ---------------------------------- */
+#stage { position:fixed; top:122px; left:16px; right:16px; bottom:14px; overflow:hidden; }
+body.video #stage { top:66px; left:0; right:0; bottom:0; }
+#screen { position:absolute; top:0; left:0; width:1536px; height:864px; transform-origin:0 0; overflow:hidden; border-radius:6px; box-shadow:0 0 0 1px #2c3672, 0 24px 60px rgba(3,5,25,.7); font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; background:#0b1a3a; }
+.desk { position:absolute; inset:0; background:
+  radial-gradient(60% 75% at 62% 58%, rgba(120,170,255,.55), transparent 60%),
+  radial-gradient(40% 50% at 40% 70%, rgba(40,90,220,.6), transparent 65%),
+  linear-gradient(160deg, #0a1f4d, #0d3a8a 55%, #0a1f4d); }
+/* Chrome, maximized, dark */
+#chrome { position:absolute; top:0; left:0; width:1536px; height:816px; background:#202124; }
+.tabs { position:absolute; top:0; left:0; right:0; height:40px; background:#202124; }
+.tab { position:absolute; left:8px; top:6px; width:240px; height:34px; border-radius:9px 9px 0 0; background:#35363a; display:flex; align-items:center; gap:8px; padding:0 10px 0 12px; color:#e8eaed; font-size:12px; }
+.tab img { width:16px; height:16px; }
+.tab span { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.tab .x { width:16px; height:16px; display:grid; place-items:center; color:#bdc1c6; font-size:14px; }
+.tab .spin { display:none; width:14px; height:14px; border-radius:50%; border:2px solid #5f6368; border-top-color:#8ab4f8; }
+#screen.loading .tab img { display:none; }
+#screen.loading .tab .spin { display:block; }
+.newtab { position:absolute; left:256px; top:9px; width:28px; height:28px; display:grid; place-items:center; color:#bdc1c6; font-size:20px; }
+.caption { position:absolute; top:0; right:0; display:flex; }
+.caption i { width:46px; height:32px; display:grid; place-items:center; color:#e8eaed; font-style:normal; font-size:14px; }
+.toolbar { position:absolute; top:40px; left:0; right:0; height:44px; background:#35363a; display:flex; align-items:center; gap:4px; padding:0 8px; border-bottom:1px solid #202124; }
+.toolbar .ic { width:32px; height:32px; display:grid; place-items:center; color:#c4c7c5; }
+.toolbar .ic svg { width:18px; height:18px; }
+#addr { flex:1; height:34px; margin:0 6px; border-radius:17px; background:#202124; display:flex; align-items:center; gap:10px; padding:0 14px; color:#e8eaed; font-size:14.5px; letter-spacing:.1px; }
+#addr.typing { background:#28292c; box-shadow:inset 0 0 0 2px #8ab4f8; }
+#addr .lock { width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:#3c4043; color:#e8eaed; }
+#addr .lock svg { width:14px; height:14px; }
+#addr-text { white-space:nowrap; overflow:hidden; }
+#addr-text .dim { color:#9aa0a6; }
+#portal { position:absolute; top:84px; left:0; width:1536px; height:732px; border:0; background:#141c2b; pointer-events:none; }
+/* taskbar */
+.taskbar { position:absolute; left:0; right:0; bottom:0; height:48px; background:rgba(28,32,44,.92); border-top:1px solid rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; gap:4px; color:#fff; }
+.taskbar .app { width:40px; height:40px; border-radius:5px; display:grid; place-items:center; position:relative; }
+.taskbar .app.on { background:rgba(255,255,255,.08); }
+.taskbar .app.on::after { content:""; position:absolute; bottom:2px; left:50%; width:16px; margin-left:-8px; height:3px; border-radius:2px; background:#4cc2ff; }
+.taskbar .app svg { width:24px; height:24px; }
+.tray { position:absolute; right:10px; top:0; bottom:0; display:flex; align-items:center; gap:12px; font-size:12px; color:#fff; }
+.tray svg { width:16px; height:16px; }
+.tray .clk { text-align:right; line-height:1.3; }
+/* pointer, caret, press, frame */
+#cursor { position:absolute; top:0; left:0; width:0; height:0; z-index:9; pointer-events:none; }
+#cursor svg { position:absolute; display:none; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5)); }
+#cursor[data-shape=arrow] .c-arrow { display:block; left:0; top:0; }
+#cursor[data-shape=hand] .c-hand { display:block; left:-7px; top:-1px; }
+#cursor[data-shape=text] .c-text { display:block; left:-5px; top:-11px; }
+#cursor.down svg { transform:scale(.9); transform-origin:0 0; }
+#ring { position:absolute; top:-20px; left:-20px; width:40px; height:40px; margin:0; border-radius:50%; border:3px solid var(--amber); z-index:8; pointer-events:none; display:none; transform-origin:20px 20px; }
+#ring { top:0; left:0; margin:-20px 0 0 -20px; }
+#caret { position:absolute; top:0; left:0; width:1.5px; z-index:7; pointer-events:none; display:none; }
+/* the explanation boxes: a frame on the item, a dashed line, the box */
+#hl { position:absolute; top:0; left:0; z-index:6; pointer-events:none; display:none; border:2px solid var(--amber); border-radius:6px; }
+#lines { position:absolute; top:0; left:0; width:1536px; height:864px; z-index:6; pointer-events:none; overflow:visible; }
+#note { position:absolute; top:0; left:0; z-index:10; pointer-events:none; display:none; width:max-content; max-width:360px; padding:10px 14px 12px; border-radius:10px; background:rgba(12,17,61,.97); border:2px solid var(--amber); box-shadow:0 10px 30px rgba(0,0,0,.45); font-family:var(--f-ui); }
+#note b.t { display:flex; align-items:center; gap:8px; font-size:21px; line-height:1.15; font-weight:700; color:var(--amber); }
+#note b.t i { flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:var(--amber); color:var(--bg); font-style:normal; font-size:15px; }
+#note p { margin-top:4px; font-size:17.5px; line-height:1.3; font-weight:500; color:var(--soft); }
+#note p + p { margin-top:6px; }
+#note p b { color:#fff; font-weight:700; }
+#note.warn { border-color:#f87171; } #note.warn b.t { color:#fca5a5; } #note.warn b.t i { background:#f87171; }
+#note.tip { border-color:#2dd4bf; } #note.tip b.t { color:#5eead4; } #note.tip b.t i { background:#2dd4bf; }
+#note.ok { border-color:var(--green); } #note.ok b.t { color:#86efac; }
+.mark { position:absolute; top:0; left:0; z-index:7; pointer-events:none; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; display:grid; place-items:center; background:var(--amber); color:var(--bg); font:700 14px var(--f-ui); box-shadow:0 0 0 2px rgba(12,17,61,.9); }
+/* what the step is: above the screen */
+#cap { position:fixed; z-index:2; top:62px; left:16px; right:16px; height:50px; display:flex; align-items:center; gap:14px; }
+body.video #cap { top:0; left:0; right:0; height:66px; padding:0 28px; background:#0a0f36; border-bottom:1.5px solid var(--line); }
+#cap .part { flex:none; padding:4px 12px; border-radius:8px; border:2px solid var(--c); color:var(--c); font-size:17px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+#cap h1 { font-size:30px; line-height:1.1; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#cap .of { margin-left:auto; font-size:16px; color:var(--muted); white-space:nowrap; }
+
+/* --- top bar --------------------------------------------------------------------------- */
+.bar { position:fixed; z-index:3; top:10px; left:16px; right:16px; display:flex; align-items:center; gap:12px; }
+.bar .name { font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; white-space:nowrap; }
+#parts { display:flex; gap:5px; margin-left:8px; flex-wrap:nowrap; flex:0 1 auto; min-width:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; overscroll-behavior-x:contain; }
+#parts::-webkit-scrollbar { display:none; }
+#parts.fade-r { mask-image:linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+#parts.fade-l { mask-image:linear-gradient(90deg, transparent, #000 40px); }
+#parts.fade-l.fade-r { mask-image:linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+#parts button { flex:none; }
+#parts button { display:flex; align-items:center; gap:6px; padding:6px 10px 6px 9px; border-radius:999px; border:1.5px solid var(--line); background:#0f1650; font-size:12.5px; font-weight:700; letter-spacing:.03em; color:#c9d1ee; white-space:nowrap; text-transform:uppercase; }
+#parts button::before { content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--lc); }
+#parts button:hover:not(.on) { color:#fff; border-color:var(--lc); }
+#parts button.on { color:var(--bg); background:var(--lc); border-color:var(--lc); }
+#parts button.on::before { background:var(--bg); opacity:.55; }
+.bar .sp { flex:1; }
+.navb { width:34px; height:34px; border-radius:10px; border:1.5px solid var(--line); background:rgba(21,29,87,.94); font-size:18px; font-weight:700; color:var(--soft); }
+.navb:hover { border-color:var(--amber); color:var(--amber); }
+.modesw { flex:none; display:flex; padding:3px; gap:2px; border-radius:22px; background:rgba(21,29,87,.94); border:1.5px solid var(--line); }
+.modesw button { padding:7px 14px; border-radius:18px; font-size:16px; font-weight:700; color:var(--muted); transition:background .2s, color .2s; }
+.modesw button:hover:not(.on) { color:#fff; }
+.modesw button.on { background:var(--amber); color:var(--bg); }
+#g-lang { flex:none; padding:7px 13px; border-radius:12px; background:rgba(21,29,87,.94); border:1.5px solid #2dd4bf; color:#99f6e4; font-size:16px; font-weight:700; white-space:nowrap; }
+#g-lang:hover { background:rgba(45,212,191,.18); color:#fff; }
+#pause { display:none; align-items:center; gap:7px; padding:7px 13px; border-radius:12px; background:rgba(21,29,87,.94); border:1.5px solid var(--amber); color:var(--amber); font-size:17px; font-weight:700; white-space:nowrap; }
+#pause.on { display:flex; }
+#pause i { display:flex; gap:3px; }
+#pause i::before, #pause i::after { content:""; width:4px; height:14px; border-radius:1px; background:var(--amber); }
+#loading { position:fixed; inset:0; z-index:20; display:grid; place-items:center; background:var(--bg); transition:opacity .5s; }
+#loading i { width:38px; height:38px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--amber); animation:spin 1s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* --- "how to use" card -------------------------------------------------------------------- */
+#help { position:fixed; inset:0; z-index:12; display:none; place-items:center; background:rgba(8,11,40,.82); backdrop-filter:blur(4px); }
+#help.on { display:grid; }
+#help .card { width:min(470px, 90%); padding:26px 30px 24px; border-radius:18px; background:var(--card); border:2px solid var(--amber); }
+#help h2 { font-size:26px; margin-bottom:16px; }
+#help ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+#help li { display:flex; align-items:center; gap:14px; font-size:19px; font-weight:600; color:var(--soft); }
+#help li > span { flex:none; width:118px; display:flex; gap:5px; }
+#help kbd { font-family:inherit; font-size:16px; font-weight:700; color:#fff; padding:3px 9px; border:1.5px solid var(--edge); border-radius:7px; background:var(--card-hi); }
+#help small kbd { font-size:12px; padding:0 5px; border-radius:5px; }
+#help h3 { margin:22px 0 9px; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.lang-pick { display:flex; gap:10px; }
+.lang-pick button { flex:1; padding:12px 10px; border-radius:12px; border:2px solid var(--edge); background:var(--card-hi); font-size:20px; font-weight:700; color:var(--soft); }
+.lang-pick button:hover:not(.on) { border-color:#99f6e4; color:#fff; }
+.lang-pick button.on { border-color:#2dd4bf; background:rgba(45,212,191,.18); color:#fff; box-shadow:0 0 16px -4px #2dd4bf; }
+#help .go { margin-top:22px; width:100%; padding:11px; border-radius:12px; background:var(--amber); color:var(--bg); font-size:19px; font-weight:700; }
+#help small { display:block; margin-top:8px; text-align:center; font-size:14px; color:var(--muted); }
+
+/* manual.json "stage": "device": the 3D scene fills the screen, the page is transparent over it */
+#scene3d { position:absolute; inset:0; display:none; }
+#scene3d canvas { display:block; width:100%; height:100%; }
+body.device #screen { background:radial-gradient(120% 100% at 50% 35%, #f8fafc 0%, #e6ebf2 60%, #d5dce6 100%); }
+body.device #scene3d { display:block; }
+body.device .desk, body.device .tabs, body.device .toolbar, body.device .taskbar, body.device #cursor, body.device #ring, body.device #caret { display:none !important; }
+body.device #chrome { height:864px; background:none; }
+body.device #portal { top:0; height:864px; background:transparent; }
+
+/* ?video=1 (../render_video.py): no controls, no transitions */
+body.video .bar, body.video #help, body.video #cap .of { display:none !important; }
+body.video *, body.video *::before, body.video *::after { transition:none !important; animation:none !important; cursor:none !important; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="screen">
+  <div class="desk"></div>
+  <div id="scene3d"></div>
+  <div id="chrome">
+    <div class="tabs">
+      <div class="tab"><img id="tab-icon" alt=""><i class="spin"></i><span id="tab-title">Semeq</span><i class="x">✕</i></div>
+      <div class="newtab">+</div>
+      <div class="caption"><i>&#x2014;</i><i>&#x2750;</i><i>✕</i></div>
+    </div>
+    <div class="toolbar">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+      <span class="ic" style="opacity:.45"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>
+      <div id="addr"><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span id="addr-text"></span></div>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>
+    </div>
+    <iframe id="portal" title="Portal Stream" tabindex="-1"></iframe>
+  </div>
+  <div class="taskbar">
+    <span class="app"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8.5" height="8.5" fill="#4cc2ff"/><rect x="12.5" y="3" width="8.5" height="8.5" fill="#4cc2ff"/><rect x="3" y="12.5" width="8.5" height="8.5" fill="#4cc2ff"/><rect x="12.5" y="12.5" width="8.5" height="8.5" fill="#4cc2ff"/></svg></span>
+    <span class="app"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
+    <span class="app"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" fill="#f8c54a"/></svg></span>
+    <span class="app on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#db4437"/><path d="M12 12L3.3 7A10 10 0 0 1 20.7 7z" fill="#db4437"/><path d="M12 12l8.7-5A10 10 0 0 1 12 22z" fill="#f4c20d"/><path d="M12 12v10A10 10 0 0 1 3.3 7z" fill="#0f9d58"/><circle cx="12" cy="12" r="4.6" fill="#fff"/><circle cx="12" cy="12" r="3.6" fill="#4285f4"/></svg></span>
+    <div class="tray">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="#fff"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="4" y="9" width="11" height="6" fill="#fff" stroke="none"/><path d="M22 10v4"/></svg>
+      <div class="clk"><div id="tb-time">09:41</div><div id="tb-date">15/12/2026</div></div>
+    </div>
+  </div>
+  <div id="hl"></div>
+  <svg id="lines"></svg>
+  <div id="marks"></div>
+  <div id="note"></div>
+  <div id="caret"></div>
+  <div id="ring"></div>
+  <div id="cursor" data-shape="arrow">
+    <svg class="c-arrow" width="20" height="30" viewBox="0 0 20 30"><path d="M1 1v23l6-5.5 4 9 3.3-1.5-4-8.8H18z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <svg class="c-hand" width="24" height="30" viewBox="0 0 24 30"><path d="M8 2.5a2 2 0 0 1 4 0V12l1-.2V9.5a2 2 0 0 1 4 0V13l1 .1v-1.7a2 2 0 0 1 4 0V20c0 4.6-3 8-7.6 8H11c-2.6 0-4.3-1.3-5.6-3.3L1.6 18.6a2 2 0 0 1 3-2.6L8 19.5z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    <svg class="c-text" width="10" height="22" viewBox="0 0 10 22"><path d="M1 1h3l1 1 1-1h3M5 2v18M1 21h3l1-1 1 1h3" fill="none" stroke="#000" stroke-width="3"/><path d="M1 1h3l1 1 1-1h3M5 2v18M1 21h3l1-1 1 1h3" fill="none" stroke="#fff" stroke-width="1.3"/></svg>
+  </div>
+</div></div>
+<div class="bar">
+  <span class="name" id="g-name"></span>
+  <nav id="parts"></nav>
+  <span class="sp"></span>
+  <button class="navb" id="nav-prev" title="←">‹</button>
+  <button class="navb" id="nav-next" title="→">›</button>
+  <div class="modesw" role="radiogroup">
+    <button id="m-sim" role="radio" data-pt="Simulação" data-en="Simulation"></button>
+    <button id="m-step" role="radio" data-pt="Pausa" data-en="Pause"></button>
+  </div>
+  <button id="g-lang"></button>
+  <div id="pause" role="status"><i></i><span data-pt="Pausado" data-en="Paused"></span></div>
+  <button class="navb" id="help-open" title="?">?</button>
+</div>
+<header id="cap"><span class="part" id="cap-part"></span><h1 id="cap-title"></h1><span class="of" id="cap-of"></span></header>
+<div id="help" role="dialog" aria-modal="true"><div class="card">
+  <h2 data-pt="Como usar" data-en="How to use"></h2>
+  <ul>
+    <li><span><kbd data-pt="Espaço" data-en="Space"></kbd></span><b data-pt="Pausar / continuar" data-en="Pause / resume"></b></li>
+    <li><span><kbd>←</kbd><kbd>→</kbd></span><b data-pt="Voltar / avançar uma explicação" data-en="Back / forward one explanation"></b></li>
+    <li><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span><b data-pt="Ir direto para uma parte" data-en="Go straight to a part"></b></li>
+  </ul>
+  <h3 data-pt="Idioma" data-en="Language"></h3>
+  <div class="lang-pick" role="radiogroup">
+    <button data-lang="pt" role="radio">Português</button>
+    <button data-lang="en" role="radio">English</button>
+  </div>
+  <button class="go" id="help-go" data-pt="Começar" data-en="Start"></button>
+  <small><kbd>←</kbd> <kbd>→</kbd> <span data-pt="escolhe o idioma" data-en="choose the language"></span> · <kbd>Enter</kbd> <span data-pt="começa" data-en="starts"></span></small>
+</div></div>
+<div id="loading"><i></i></div>
+<script type="text/plain" id="portal-css">/*PORTAL_CSS*/</script>
+<script type="module">
+/*JS*/
+</script>
+</body>
+</html>

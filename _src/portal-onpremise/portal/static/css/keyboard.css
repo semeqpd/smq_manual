@@ -1,0 +1,119 @@
+.hg-button span {
+    pointer-events: none;
+}
+
+.hg-button {
+    color: #4e4e51;
+    line-height: 0;
+    display: flex;
+    flex-grow: 0;
+    align-items: center;
+    border-bottom: 0.5px solid #b5b5b5;
+    border-radius: 2.5px;
+    box-shadow: 0 0 1.5px -0.5px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+    cursor: pointer;
+    width: 20px;
+    height: 15px;
+    justify-content: center;
+    padding: 10px;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    font-size: 14px;
+}
+
+.comboKeys {
+    gap: 2.5px;
+    min-width: 85px;
+    align-items: left;
+    width: 120px;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+
+.comboKeys label {
+    display: block;
+}
+
+#modal-detail .comboKeys small {
+    font-size: 12px;
+}
+
+#peak-threshold::-webkit-slider-runnable-track {
+    background: linear-gradient(
+        to right,
+        #1e90ff var(--progress, 0%),
+        #3b4863 var(--progress, 0%)
+    );
+}
+
+#peak-threshold::-moz-range-track {
+    background: #3b4863;
+}
+
+#peak-threshold::-moz-range-progress {
+    background: #1e90ff;
+}
+
+#peak-threshold::-webkit-slider-thumb {
+    background: #1e90ff;
+}
+
+#peak-threshold::-moz-range-thumb {
+    background: #1e90ff;
+}
+
+#peak-threshold::-webkit-slider-thumb {
+    background: #fff;
+}
+
+#peak-threshold::-moz-range-thumb {
+    background: #fff;
+}
+
+.peak-tooltip {
+    position: absolute;
+    top: -28px;
+    background: #fff;
+    color: #1c273c;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+}
+
+.peak-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: #fff;
+}
+
+#peak-threshold:active + .peak-tooltip,
+#peak-threshold:focus + .peak-tooltip {
+    opacity: 1;
+}
+
+.hotkey-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    margin-right: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 3px;
+    background-color: rgba(128, 128, 128, 0.2);
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    color: inherit;
+    vertical-align: middle;
+}

@@ -1,0 +1,17 @@
+{
+  "file": "portal-stream-planejamento",
+  "title": {
+    "pt": "Portal Stream · Planejamento",
+    "en": "Portal Stream · Planning"
+  },
+  "panel": {
+    "pt": "Portal Stream · Planejamento",
+    "en": "Portal Stream · Planning"
+  },
+  "css": [
+    "css/analyze.css",
+    "css/report.css",
+    "libs/datatables/datatables.min.css",
+    "libs/fancytree/skin-win8/ui.fancytree.min.css"
+  ]
+}

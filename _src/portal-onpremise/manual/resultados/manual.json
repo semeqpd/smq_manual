@@ -1,0 +1,22 @@
+{
+  "file": "portal-onpremise-resultados",
+  "title": {
+    "pt": "Portal OnPremise · Resultados",
+    "en": "OnPremise Portal · Results"
+  },
+  "panel": {
+    "pt": "Portal OnPremise · Resultados",
+    "en": "OnPremise Portal · Results"
+  },
+  "css": [
+    "css/common.css",
+    "libs/datatables/datatables.min.css"
+  ],
+  "shared": [
+    "_shared/base.js",
+    "_shared/tools.js",
+    "_shared/plant.js",
+    "_shared/charts.js",
+    "resultados/rows.js"
+  ]
+}

@@ -1,0 +1,459 @@
+ul {
+    list-style: None;
+}
+
+.div-tree-filter {
+    max-width: 107px;
+}
+
+.minimize select.custom-select,
+.minimize span.select2-container {
+    display: none !important;
+}
+
+.maximize select.custom-select,
+.maximize span.select2-container {
+    display: inline-block !important;
+}
+
+.icons-filter {
+    display: none;
+    font-size: 18px;
+    padding: 2px 0;
+}
+
+.icon-tree {
+    display: none;
+    font-size: 18px;
+}
+
+.minimize i.icons-filter,
+.minimize i.icon-tree {
+    display: block;
+}
+
+.minimize .content-tree {
+    display: none;
+}
+
+.maximize i.icons-filter,
+.maximize i.icon-tree {
+    display: none !important;
+}
+
+.maximize .content-tree {
+    display: block !important;
+}
+
+#tree ul.fancytree-container {
+    border: none !important;
+    outline: 0 !important;
+}
+
+#tree .fancytree-plain span.fancytree-active span.fancytree-title,
+.fancytree-plain span.fancytree-selected span.fancytree-title {
+    background-color: #f7f7f7;
+    border-color: #dedede;
+    color: black;
+}
+
+#tree .fancytree-plain span.fancytree-node:hover span.fancytree-title {
+    background-color: #eff9fe;
+    border-color: #70c0e7;
+    color: black;
+}
+
+.expand-tree {
+    padding-right: 10px;
+}
+
+.span-expand-tree {
+    color: #97a3b9;
+}
+
+.toggle-tree {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+}
+
+.aside-tree {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.aside-tree-content {
+    display: flex;
+    flex-direction: row;
+    height: 400px;
+    overflow: auto;
+    max-width: 100%;
+}
+
+.minimize .toggle-tree {
+    display: none;
+}
+
+.maximize .toggle-tree {
+    display: flex;
+}
+
+.minimize .form-control {
+    display: none;
+}
+
+.maximize .form-control {
+    display: block;
+}
+
+.minimize .content-filter {
+    display: none;
+}
+
+.maximize .content-filter {
+    display: block;
+}
+
+/* tree scroll */
+.fancytree-container::-webkit-scrollbar {
+    width: 0px;
+    height: 12px;
+}
+
+.fancytree-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.fancytree-container::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.fancytree-container::-webkit-scrollbar-thumb {
+    background-color: #98a3b7;
+}
+
+.fancytree-container::-webkit-scrollbar-thumb:horizontal {
+    background-color: transparent;
+}
+
+.fancytree-container:hover::-webkit-scrollbar {
+    width: 7px;
+    height: 12px;
+}
+
+.fancytree-container:hover::-webkit-scrollbar-thumb:horizontal {
+    background-color: #98a3b7;
+    border-top: 5px solid #eeeced;
+}
+
+.fancytree-container::-webkit-scrollbar-thumb:hover {
+    background-color: #ced2d9;
+}
+
+.fancytree-container::-webkit-scrollbar-thumb:hover:horizontal {
+    background-color: #ced2d9;
+}
+/* end tree scroll */
+
+.content-tree {
+    width: 100%;
+    display: block;
+    height: 100%;
+    max-height: 350px;
+}
+
+.fancytree-container {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+
+.content-timeline {
+    max-height: 200px;
+}
+
+.form-timeline-panel {
+    font-size: 0.7rem;
+}
+
+.combo-charts {
+    top: 7px;
+    left: 2px;
+    font-size: 11px;
+    height: 22px;
+    max-width: 50%;
+    border-end-end-radius: 4px;
+}
+
+.combo-charts-spectrum {
+    bottom: 2px;
+    left: 2px;
+    font-size: 11px;
+    height: 22px;
+    max-width: 50%;
+    border-start-end-radius: 4px;
+}
+
+#chart-collect-view {
+    bottom: 4px;
+    left: 7px;
+    width: 98px;
+    max-width: none;
+    height: 24px;
+    font-size: 11px;
+    padding: 2px 22px 2px 8px;
+}
+
+/* solved bug size */
+.main-svg {
+    max-width: 100% !important;
+}
+
+.button-charts-spectrum {
+    bottom: 2px;
+    right: 2px;
+    font-size: 11px;
+    height: 22px;
+    max-width: 50%;
+    border-start-start-radius: 4px;
+    outline: none;
+}
+
+.ht-175 {
+    height: 175px;
+}
+
+.chart-collect-title {
+    top: 2px;
+    left: 18px;
+    padding-top: 4px;
+    padding-bottom: 8px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ht-250 {
+    height: 250px;
+}
+
+.loader-chart {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-top: -16px;
+    margin-left: -16px;
+}
+
+.analyze-link {
+    margin-right: auto !important;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 5px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #1c273c;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #fff;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.bd-r-50 {
+    border-radius: 50%;
+}
+
+.select2-container--default .select2-selection--multiple {
+    cursor: pointer !important;
+}
+
+.select2-container--default
+    .select2-selection--multiple
+    .select2-selection__choice {
+    background-color: #0168fa !important;
+    border: none !important;
+    margin-top: 6px !important;
+    padding: 3.842px 5px 2px 20px !important;
+    font-size: 14px !important;
+}
+.select2-container--default
+    .select2-selection--multiple
+    .select2-selection__choice__remove {
+    color: #fff !important;
+}
+.select2-container--default
+    .select2-selection--multiple
+    .select2-selection__choice__remove:hover {
+    color: #333 !important;
+}
+
+li.select2-selection__choice {
+    line-height: 21px !important;
+}
+
+.select2-selection__choice__remove {
+    transform: translateY(1.3px);
+}
+
+.select2-search__field {
+    margin-left: 3px;
+}
+
+#config-list-div {
+    max-height: 54vh;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #8392a5 transparent;
+}
+
+.element::-webkit-scrollbar {
+    width: 1px;
+    height: 1px;
+}
+
+.element::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.element::-webkit-scrollbar-thumb {
+    background-color: #000;
+}
+
+#add-config-modal .select-wrapper,
+#add-notices-config-modal .select-wrapper {
+    min-width: 0;
+    overflow: hidden;
+}
+
+#add-config-modal .select-wrapper .select2,
+#add-notices-config-modal .select-wrapper .select2 {
+    width: 100% !important;
+}
+
+#add-config-modal .select-wrapper .select2 input,
+#add-notices-config-modal .select-wrapper .select2 input {
+    width: 100% !important;
+}
+
+#add-config-modal
+    .select-wrapper
+    .select2-selection--multiple
+    .select2-selection__rendered,
+#add-notices-config-modal
+    .select-wrapper
+    .select2-selection--multiple
+    .select2-selection__rendered {
+    max-height: 90px;
+    overflow-y: auto;
+}
+
+.pd-b-16 {
+    padding-bottom: 16px;
+}
+
+.table-centered {
+    table-layout: fixed;
+}
+
+.table-centered th,
+.table-centered td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 5px;
+    border-width: 2px !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-wrap: wrap;
+}
+
+.table-centered input.table-input {
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    background-color: transparent;
+    text-align: center;
+}
+
+.table-centered input.table-input:focus {
+    outline: none;
+    border: 1px solid #ccc;
+}
+
+.table-scrollable {
+    max-height: 100%;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #8392a5 transparent;
+}
+
+.ht-75v {
+    height: 75vh;
+}
+
+.cursor-not-allowed {
+    cursor: not-allowed;
+}
+
+.cursor-pointer:hover {
+    cursor: pointer;
+}
+
+.hover-danger:hover {
+    color: #dc3545;
+    scale: 1.1;
+}
+
+.bg-remove {
+    background-color: rgba(255, 0, 0, 0.3);
+}
+
+.bg-add {
+    background-color: rgba(1, 104, 250, 0.26);
+}
+
+.bg-update {
+    background-color: rgba(255, 193, 7, 0.51) !important;
+}
+
+.overflow-scroll {
+    overflow-y: scroll;
+}
+
+.max-ht-130 {
+    max-height: 130px;
+}
+
+.select2-multiple-tags-wrap .select2-selection__choice {
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+}
+
+#import-motor-template,
+#import-compressor-template,
+#import-pillow-block-template,
+#import-fan-template,
+#import-pump-template,
+#import-other-template,
+#import-gearbox-template {
+    color: #fff;
+    background-color: #64738f;
+    border: none;
+}
+
+#add-notices-config-modal
+    .select2-container--disabled
+    .select2-selection__choice {
+    padding-left: 5px !important;
+}

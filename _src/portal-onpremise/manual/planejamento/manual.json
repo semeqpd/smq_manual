@@ -1,0 +1,21 @@
+{
+  "file": "portal-onpremise-planejamento",
+  "title": {
+    "pt": "Portal OnPremise · Planejamento",
+    "en": "OnPremise Portal · Planning"
+  },
+  "panel": {
+    "pt": "Portal OnPremise · Planejamento",
+    "en": "OnPremise Portal · Planning"
+  },
+  "css": [
+    "css/analyze.css",
+    "css/report.css",
+    "libs/datatables/datatables.min.css",
+    "libs/fancytree/skin-win8/ui.fancytree.min.css"
+  ],
+  "shared": [
+    "_shared/base.js",
+    "_shared/tools.js"
+  ]
+}

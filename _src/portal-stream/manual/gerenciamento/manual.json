@@ -1,0 +1,15 @@
+{
+  "file": "portal-stream-gerenciamento",
+  "title": {
+    "pt": "Portal Stream · Gerenciamento",
+    "en": "Portal Stream · Management"
+  },
+  "panel": {
+    "pt": "Portal Stream · Gerenciamento",
+    "en": "Portal Stream · Management"
+  },
+  "css": [
+    "css/management.css",
+    "libs/datatables/datatables.min.css"
+  ]
+}

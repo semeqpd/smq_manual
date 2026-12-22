@@ -1,0 +1,18 @@
+{
+  "file": "portal-stream-analise",
+  "title": {
+    "pt": "Portal Stream · Análise",
+    "en": "Portal Stream · Analyze"
+  },
+  "panel": {
+    "pt": "Portal Stream · Análise",
+    "en": "Portal Stream · Analyze"
+  },
+  "css": [
+    "css/analyze.css",
+    "libs/datatables/datatables.min.css",
+    "libs/fancytree/skin-win8/ui.fancytree.min.css",
+    "css/keyboard.css",
+    "css/report.css"
+  ]
+}

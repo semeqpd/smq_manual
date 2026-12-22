@@ -1,0 +1,376 @@
+.dashboard-card-devices,
+.dashboard-card-gateways {
+    background-color: #1c273c;
+    border-radius: 20px;
+    border: none;
+    margin-bottom: auto;
+}
+
+.diagnosis-card-wrapper {
+    width: 100%;
+    min-width: 0;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.diagnosis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    width: 100%;
+    align-content: space-evenly;
+}
+
+.diagnosis-item {
+    background: #212d42;
+    border-radius: 12px;
+    color: #cdd3dc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 18px 12px;
+    min-height: 40px;
+    box-sizing: border-box;
+    height: 62px;
+    cursor: pointer;
+}
+
+.diagnosis-item.no-click {
+    cursor: default;
+}
+
+.diagnosis-item i {
+    margin-right: 8px;
+    font-size: 1.08em;
+    vertical-align: middle;
+}
+
+.diagnosis-item span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.diagnosis-item span:last-child {
+    font-weight: 700;
+    color: #fff;
+}
+
+.diagnosis-item.full-span {
+    grid-column: span 2;
+}
+
+.style-plot {
+    background: transparent;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.donut-card {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+}
+#device-gauge-chart,
+#gateway-gauge-chart {
+    margin: 0 auto;
+    height: 300px;
+    min-height: 200px;
+    cursor: pointer;
+}
+
+#device-history-chart,
+#transmissions-chart,
+#history-gateway-chart {
+    margin: 0;
+    padding: 0 !important;
+    height: 300px !important;
+}
+
+.dashboard-card-devices.global-scope {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 140px);
+}
+
+.dashboard-card-devices.global-scope > .row {
+    flex: 1 1 auto;
+}
+
+.dashboard-card-devices.global-scope .donut-card,
+.dashboard-card-devices.global-scope .style-plot,
+.dashboard-card-devices.global-scope .diagnosis-card-wrapper,
+.dashboard-card-devices.global-scope #diagnosis-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+}
+
+.dashboard-card-devices.global-scope .donut-card {
+    max-width: 460px;
+}
+
+.dashboard-card-devices.global-scope .diagnosis-card-wrapper {
+    max-width: 480px;
+}
+
+.dashboard-card-devices.global-scope #device-gauge-chart,
+.dashboard-card-devices.global-scope #device-history-chart {
+    height: 100% !important;
+    min-height: 300px;
+    max-height: 480px;
+}
+
+.dashboard-card-devices.global-scope #diagnosis-container {
+    gap: 16px;
+}
+
+.dashboard-card-devices.global-scope .form-fieldset {
+    flex: 0 0 auto;
+    padding: 0 10px 10px !important;
+}
+
+.dashboard-card-devices.global-scope .diagnosis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+}
+
+.dashboard-card-devices.global-scope .diagnosis-item {
+    gap: 12px;
+    height: 68px;
+}
+
+#modal-grid .dt-toolbar .dt-buttons {
+    align-self: center;
+}
+
+#modal-grid .dt-toolbar .dataTables_filter label {
+    margin-bottom: 0;
+}
+
+.device-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+}
+
+.status-online {
+    color: #10b759;
+}
+.status-offline {
+    color: #ff4d4d;
+}
+
+.location-container {
+    justify-content: space-between;
+    gap: 100px;
+}
+
+.location-container > div {
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.location-info {
+    padding: 25px;
+    width: 350px;
+}
+
+.location-info > p {
+    font-size: 1.2rem;
+}
+
+.photo-gallery {
+    gap: 15px;
+}
+
+.photo-item {
+    width: 250px;
+}
+
+.photo-item:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    scale: 1.03;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+#params-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 10px;
+    padding: 8px;
+    align-items: end;
+}
+
+.metrics-container {
+    padding: 10px;
+    gap: 15px;
+    display: flex;
+}
+.chart-container {
+    flex: 1;
+    max-width: 33%;
+}
+
+.chart {
+    height: 400px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+}
+.stat-item {
+    text-align: center;
+}
+.stat-value {
+    font-size: 16px;
+    font-weight: bold;
+}
+.stat-label {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+#log-section,
+#param-history-section,
+#device-history-section {
+    overflow: auto;
+    padding: 20px;
+    height: 33rem;
+}
+
+.device-history-entry {
+    display: grid;
+    grid-template-columns: 120px 28px minmax(0, 1fr);
+    column-gap: 16px;
+}
+
+.device-history-axis::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -24px;
+    left: 50%;
+    width: 4px;
+    transform: translateX(-50%);
+    background-color: #8591ad;
+    opacity: 0.75;
+}
+
+.device-history-entry:last-child .device-history-axis::before {
+    bottom: 0;
+}
+
+.device-history-dot {
+    top: 26px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translateX(-50%);
+    border: 3px solid #d9deeb;
+    background-color: #4a5774;
+    box-shadow: 0 0 0 3px #6e7994;
+}
+
+.log-item,
+.param-history-item {
+    display: flex;
+    align-items: center;
+    width: 24%;
+    min-width: 200px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    border-left: 4px solid #e5e7eb !important;
+    transition: all 0.3s ease;
+}
+
+.gateway-log {
+    gap: 35px;
+}
+
+.log-item:hover,
+.param-history-item:hover {
+    border-left-color: var(--primary-color) !important;
+    transform: translateX(5px);
+}
+
+#cards-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 8px;
+    gap: 8px;
+}
+
+.log-gateway-entry {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-areas: 'date content';
+    grid-template-rows: auto;
+    gap: 6px;
+}
+
+.log-gateway-entry div > span {
+    display: flex;
+    gap: 8px;
+    border: 1px solid #e5e7eb;
+    padding: 8px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+.log-item.disabled {
+    cursor: not-allowed;
+    background: trasparent;
+    border-left-color: #d1d5db;
+}
+
+.opc-section,
+.external-api-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 8px;
+    align-items: end;
+}
+
+.opc-card:hover,
+.external-api-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    scale: 1.02;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.external-api-card {
+    transition: all 0.3s ease;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+}
+
+@media (max-width: 1536px) {
+    .chart {
+        height: 160px;
+    }
+
+    #log-section {
+        height: 19rem;
+    }
+}

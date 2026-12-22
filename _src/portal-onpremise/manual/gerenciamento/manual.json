@@ -1,0 +1,7 @@
+{
+  "file": "portal-onpremise-gerenciamento",
+  "title": { "pt": "Portal OnPremise · Gerenciamento", "en": "OnPremise Portal · Management" },
+  "panel": { "pt": "Portal OnPremise · Gerenciamento", "en": "OnPremise Portal · Management" },
+  "css": ["css/management.css", "css/analyze.css", "libs/datatables/datatables.min.css"],
+  "shared": ["_shared/base.js", "_shared/tools.js", "_shared/mte.js"]
+}
