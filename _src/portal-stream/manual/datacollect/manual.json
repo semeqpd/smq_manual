@@ -1,0 +1,9 @@
+{
+  "file": "datacollect",
+  "dir": "portal_colector",
+  "title": { "pt": "DataCollect - Aplicativo de coleta", "en": "DataCollect - Collection app" },
+  "panel": { "pt": "DataCollect", "en": "DataCollect" },
+  "stage": "device",
+  "css": ["app/app.css"],
+  "shared": ["datacollect/icons.js"]
+}

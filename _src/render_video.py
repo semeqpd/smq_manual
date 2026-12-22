@@ -12,8 +12,8 @@ so the video plays smoothly however slow the machine renders.
 Chrome is driven over --remote-debugging-pipe (DevTools protocol on fds 3/4),
 so nothing beyond Python, google-chrome and ffmpeg is needed.
 
-  python3 render_video.py ../onpremise-manual-instalacao-gateway.html
-  python3 render_video.py ../onpremise-manual-instalacao.html --so windows
+  python3 render_video.py ../onpremise_instalacao/onpremise-manual-instalacao-gateway.html
+  python3 render_video.py ../onpremise_instalacao/onpremise-manual-instalacao.html --so windows
   python3 render_video.py ../portal_stream/portal-stream-configuracoes.html --lang pt
   python3 render_video.py X.html --seconds 20 --frames /tmp/f   (test: JPEGs, no ffmpeg)
 """

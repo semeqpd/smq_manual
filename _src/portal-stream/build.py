@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the Portal Stream manuals: one self-contained HTML each, in
-../../portal_stream/ (python3 build.py [manual ...]; default: all of MANUALS).
+../../portal_stream/ or ../../portal_colector/ (python3 build.py [manual ...]; default: all of MANUALS).
 
 The portal inside each manual is drawn with the portal's own CSS, fonts,
 icons and pt-BR translations, copied from portal_stream (main) into portal/ by
@@ -26,9 +26,9 @@ sys.path.insert(0, str(HERE.parent))
 from three_inline import three_expr
 PORTAL = HERE / "portal"
 STATIC = PORTAL / "static"
-OUT_DIR = HERE.parents[1] / "portal_stream"
+OUT_DIR = HERE.parents[1]   # each manual goes to the folder "dir" of its manual.json (default: portal_stream)
 
-MANUALS = ["configuracoes", "opc", "dispositivos", "analise", "gerenciamento", "planejamento", "mte", "coletor-722"]
+MANUALS = ["configuracoes", "opc", "dispositivos", "analise", "gerenciamento", "planejamento", "mte", "coletor-722", "datacollect"]
 
 # the order of base.html (dashforge, its dark skin, then the page's own)
 PORTAL_CSS = [
@@ -189,6 +189,22 @@ def process(css, base):
         i = k + 1
 
 
+def tokens(css):
+    """the data URIs of the CSS apart, one copy of each: the CSS refers to them as __ASSET<n>__"""
+    assets = {}
+
+    def token(m):
+        return f"__ASSET{assets.setdefault(m.group(0), len(assets))}__"
+
+    css = re.sub(r"data:[a-z/0-9+.-]+;base64,[A-Za-z0-9+/=]{200,}", token, css)
+    return css, [u for u, _ in sorted(assets.items(), key=lambda kv: kv[1])]
+
+
+def device_css(mdir, names):
+    """the CSS of what a device manual draws (manual.json "css", files of the manual's own folder)"""
+    return tokens("\n".join(process(strip_comments((mdir / n).read_text(encoding="utf8")), (mdir / n).parent) for n in names))
+
+
 def portal_css(extra=()):
     """the CSS (base.html's, then the page's own: manual.json "css"), and its data
     URIs apart (a font used by several faces is kept once): the CSS refers to
@@ -197,13 +213,7 @@ def portal_css(extra=()):
     for name in [*PORTAL_CSS, *extra]:
         path = STATIC / name
         parts.append(process(strip_comments(path.read_text(encoding="utf8")), path.parent))
-    css, assets = "\n".join(parts), {}
-
-    def token(m):
-        return f"__ASSET{assets.setdefault(m.group(0), len(assets))}__"
-
-    css = re.sub(r"data:[a-z/0-9+.-]+;base64,[A-Za-z0-9+/=]{200,}", token, css)
-    return css, [u for u, _ in sorted(assets.items(), key=lambda kv: kv[1])]
+    return tokens("\n".join(parts))
 
 
 # --- translations ------------------------------------------------------------------------
@@ -320,7 +330,7 @@ def build(name):
     mdir = HERE / "manual" / name
     meta = json.loads((mdir / "manual.json").read_text(encoding="utf8"))
     # a manual of a device (manual.json "stage": "device") has no portal page: no portal CSS
-    css = ("", []) if meta.get("stage") == "device" else portal_css(meta.get("css", []))
+    css = device_css(mdir, meta.get("css", [])) if meta.get("stage") == "device" else portal_css(meta.get("css", []))
     src = "\n".join(f"// ---- engine/{s}\n" + (HERE / "engine" / s).read_text(encoding="utf8") for s in ENGINE[:-1])
     # manual.json "shared": files of other manuals (manual/<other>/<file>) loaded
     # after data.js, such as a page two manuals open
@@ -347,8 +357,9 @@ def build(name):
     for key, value in (("/*FONTS*/", fonts), ("/*PORTAL_CSS*/", css[0].replace("</script", "<\\/script")), ("/*JS*/", js), ("{{TITLE}}", meta["title"]["pt"])):
         assert html.count(key) == 1, key
         html = html.replace(key, value)
-    OUT_DIR.mkdir(exist_ok=True)
-    target = OUT_DIR / f"{meta['file']}.html"
+    out_dir = OUT_DIR / meta.get("dir", "portal_stream")
+    out_dir.mkdir(exist_ok=True)
+    target = out_dir / f"{meta['file']}.html"
     target.write_text(html, encoding="utf8")
     print(f"{target} ({target.stat().st_size / 1e6:.2f} MB; portal {(PORTAL / 'COMMIT').read_text().split()[:2]})")
 

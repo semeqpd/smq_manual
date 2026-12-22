@@ -42,6 +42,7 @@ const SCREEN = (() => {
       // every face the portal uses, loaded before anything is measured
       await Promise.all(['400', '500', '600', '700'].map(w => doc.fonts.load(`${w} 14px "IBM Plex Sans"`)).concat(
         doc.fonts.load('900 14px "Font Awesome 6 Free"'), doc.fonts.load('400 14px "Font Awesome 6 Free"')));
+      if (DEVICE) await Promise.all([...doc.fonts].map(f => f.load().catch(() => null)));
       res();
     }, { once: true }));
   }
@@ -293,14 +294,24 @@ const SCREEN = (() => {
   }
 
   let noteKey = '', marksKey = '';
+  // a 3D scene that lights the item itself (STAGE.pin): no frame and no numbers on the items, and the line of the
+  // box ends on a point of the item
+  let LIT = false;
+  // a device drawn in the page (STAGE.out: its left and right edges): the boxes go beside it, and the numbers
+  // beside the items
+  let OUT = null;
   function paintNotes(s, vt) {
+    LIT = typeof STAGE !== 'undefined' && typeof STAGE.pin === 'function';
+    OUT = (typeof STAGE !== 'undefined' && STAGE.out) || null;
     // the numbers
-    const mk = (s.marks || []).map(m => {
+    const mk = LIT ? '' : (s.marks || []).map(m => {
       const r = onScreen(m.sel);
       if (!r) return '';
       // a tiny item (a symbol of a chart): the mark goes above it, not over it
-      const tiny = r.width < 24 && r.height < 24;
-      const x = tiny ? r.left + r.width / 2 : r.left + 2, y = tiny ? r.top - 16 : r.top + 2;
+      if (OUT && r.height < 12) return '';
+      const lim = OUT ? 27 : 24, tiny = r.width < lim && r.height < lim;
+      const x = tiny ? r.left + r.width / 2 : OUT ? (r.left > (OUT.left + OUT.right) / 2 - 45 ? r.right + 15 : r.left - 15) : r.left + 2;
+      const y = tiny ? r.top - 16 : OUT ? r.top + Math.min(r.height / 2, 24) : r.top + 2;
       return `<i class="mark" style="transform:translate(${Math.round(x)}px,${Math.round(y)}px)">${m.n}</i>`;
     }).join('');
     if (mk !== marksKey) { marksKey = mk; marksEl.innerHTML = mk; }
@@ -322,10 +333,10 @@ const SCREEN = (() => {
     if (!r) {
       // no item: the box at the bottom of the page area, centred
       hl.style.display = 'none'; lines.innerHTML = '';
-      noteEl.style.transform = `translate(${Math.round((SCR_W - w) / 2)}px, ${VIEW.bottom - h - 28}px)`;
+      noteEl.style.transform = OUT ? `translate(${OUT.right + 34}px, ${Math.round((SCR_H - h) / 2)}px)` : `translate(${Math.round((SCR_W - w) / 2)}px, ${VIEW.bottom - h - 28}px)`;
       return;
     }
-    hl.style.display = 'block';
+    hl.style.display = LIT ? 'none' : 'block';
     hl.style.opacity = String(fade);
     const pad = 3;
     hl.style.transform = `translate(${r.left - pad}px, ${r.top - pad}px)`;
@@ -340,10 +351,11 @@ const SCREEN = (() => {
       below: r.bottom + pad + gap + h <= VIEW.bottom - 6,
       above: r.top - pad - gap - h >= VIEW.top + 6,
     };
-    const side = (n.side && fits[n.side]) ? n.side : ['right', 'left', 'below', 'above'].find(k => fits[k]) || 'below';
+    const side = OUT ? n.side || (r.width < 200 && cx < (OUT.left + OUT.right) / 2 ? 'left' : 'right') : (n.side && fits[n.side]) ? n.side : ['right', 'left', 'below', 'above'].find(k => fits[k]) || 'below';
     let bx, by, ax, ay, ex, ey;
     if (side === 'right' || side === 'left') {
       bx = side === 'right' ? r.right + pad + gap : r.left - pad - gap - w;
+      if (OUT) bx = side === 'right' ? Math.max(bx, OUT.right + 34) : Math.min(bx, OUT.left - 34 - w);
       by = clampY(cy - h / 2);
       ax = side === 'right' ? r.right + pad : r.left - pad; ay = cy;
       ex = side === 'right' ? bx : bx + w; ey = Math.max(by + 14, Math.min(by + h - 14, cy));
@@ -355,6 +367,25 @@ const SCREEN = (() => {
     }
     noteEl.style.transform = `translate(${Math.round(bx)}px, ${Math.round(by)}px)`;
     const col = n.kind === 'warn' ? '#f87171' : n.kind === 'tip' ? '#2dd4bf' : n.kind === 'ok' ? '#22c55e' : '#f2b944';
+    if (LIT) {
+      // from a point on the lit item; a big item needs no line
+      const id = n.sel.replace(/^#a-/, ''), pin = STAGE.pin(id), edge = !!STAGE.edge && STAGE.edge(id);
+      if (!pin || (!edge && Math.hypot(r.width, r.height) > 430)) { lines.innerHTML = ''; return; }
+      ax = pin.x; ay = pin.y;
+      if (side === 'right' || side === 'left') ey = Math.max(by + 14, Math.min(by + h - 14, ay));
+      else ex = Math.max(bx + 14, Math.min(bx + w - 14, ax));
+      const small = edge || Math.hypot(r.width, r.height) < 170;
+      if (small) {
+        // a small item: the line stops just outside its glow, so nothing covers the item
+        const dx = ex - ax, dy = ey - ay, len = Math.hypot(dx, dy) || 1;
+        const t = Math.min(r.width / 2 / Math.abs(dx / len || 1e-6), r.height / 2 / Math.abs(dy / len || 1e-6)) + 12;
+        if (t < len - 8) { ax += dx / len * t; ay += dy / len * t; }
+      }
+      lines.innerHTML = `<g opacity="${fade}"><path d="M${ax} ${ay}L${ex} ${ey}" stroke="${col}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".9"/>${small
+        ? `<circle cx="${ax}" cy="${ay}" r="3" fill="${col}"/>`
+        : `<circle cx="${ax}" cy="${ay}" r="8" fill="none" stroke="${col}" stroke-width="2" opacity=".6"/><circle cx="${ax}" cy="${ay}" r="3" fill="#fff"/>`}</g>`;
+      return;
+    }
     lines.innerHTML = `<g opacity="${fade}"><path d="M${ax} ${ay}L${ex} ${ey}" stroke="${col}" stroke-width="2" stroke-dasharray="5 4" fill="none"/><circle cx="${ax}" cy="${ay}" r="4" fill="${col}"/></g>`;
   }
 

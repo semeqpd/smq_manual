@@ -2,9 +2,9 @@
 """Builds the installation manual in two editions, each one self-contained file
 (fonts, three.js and the app inlined) that opens offline with a double click:
 
-  ../../onpremise-manual-instalacao.html          full edition: the Factory
+  ../../onpremise_instalacao/onpremise-manual-instalacao.html          full edition: the Factory
       operator builds the images and keys (all Factory tabs)
-  ../../onpremise-manual-instalacao-tecnique.html technician edition: images
+  ../../onpremise_instalacao/onpremise-manual-instalacao-tecnique.html technician edition: images
       and keys already built; the Factory shows only Dashboard, Appliances, Help
 
 The edition is fixed at build time (const EDITION); the page has no chooser.
@@ -24,7 +24,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from three_inline import three_expr
-OUT = HERE.parent.parent
+OUT = HERE.parent.parent / "onpremise_instalacao"
 TARGETS = {"full": OUT / "onpremise-manual-instalacao.html", "tecnico": OUT / "onpremise-manual-instalacao-tecnique.html"}
 SOURCES = ["os.js", "term.js", "scene.js", "director.js", "prep-ui.js", "win-ui.js", "prep-steps.js", "factory-steps.js", "steps.js", "webconsole.js", "console-ui.js", "factory-ui.js", "console-steps.js", "guide-content.js", "guide.js", "main.js"]
 

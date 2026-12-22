@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds ../../onpremise-manual-instalacao-gateway.html: the installation of a
+"""Builds ../../onpremise_instalacao/onpremise-manual-instalacao-gateway.html: the installation of a
 gateway that already runs the current build (portal file, the gateway's Wi-Fi,
 upload on its page; no update, no terminal). One self-contained file (fonts,
 pictures, three.js and the app inlined) that opens offline with a double click.
@@ -23,7 +23,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from three_inline import three_expr
-TARGET = HERE.parent.parent / "onpremise-manual-instalacao-gateway.html"
+TARGET = HERE.parent.parent / "onpremise_instalacao" / "onpremise-manual-instalacao-gateway.html"
 SOURCES = ["os.js", "data.js", "term.js", "gateway3d.js", "scene.js", "director.js", "ui-core.js", "screens.js", "steps.js", "guide.js", "main.js"]
 FONTS = [
     ("JBM", 400, "jbm-sub.woff2"),

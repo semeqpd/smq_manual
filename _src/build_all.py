@@ -7,7 +7,7 @@
   python3 build_all.py --only gateway   videos of some manuals only: gateway,
                                     instalacao, tecnique (repeatable; HTMLs: all)
 
-Outputs, next to _src/ (see ../AGENTS.md):
+Outputs, in ../onpremise_instalacao/ (see ../AGENTS.md):
   onpremise-manual-instalacao-gateway.html   + -windows.mp4, -linux.mp4
   onpremise-manual-instalacao.html           + -windows.mp4, -linux.mp4
   onpremise-manual-instalacao-tecnique.html  + -windows.mp4, -linux.mp4
@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 SRC = pathlib.Path(__file__).resolve().parent
-OUT = SRC.parent
+OUT = SRC.parent / 'onpremise_instalacao'
 BUILDS = ['onpremise-manual-instalacao-gateway', 'onpremise-manual-instalacao']   # each has its build.py
 PAGES = {'gateway': 'onpremise-manual-instalacao-gateway', 'instalacao': 'onpremise-manual-instalacao', 'tecnique': 'onpremise-manual-instalacao-tecnique'}
 

@@ -2,6 +2,10 @@
 
 Animated, step-by-step manuals. Each one ships as **one self-contained HTML** (opens offline with a double click) **and two videos**, one with the notebook on Windows and one on Linux. The HTML and the videos are built from the same source and must always be regenerated together.
 
+The repository root holds only `_src/`, one folder per group of manuals, `AGENTS.md` and `.gitignore`.
+
+OnPremise installation manuals (folder `onpremise_instalacao/`, HTMLs and videos):
+
 | Manual | HTML | Videos |
 |---|---|---|
 | Gateway installation (gateway already on the current build) | `onpremise-manual-instalacao-gateway.html` | `onpremise-manual-instalacao-gateway-windows.mp4`, `-linux.mp4` |
@@ -19,7 +23,13 @@ Portal Stream manuals (folder `portal_stream/`, made from the PDFs of the Portal
 | Gerenciamento (Management) | `portal_stream/portal-stream-gerenciamento.html` | `-pt.mp4`, `-en.mp4` (not recorded yet) |
 | Planejamento (Planning) | `portal_stream/portal-stream-planejamento.html` | `-pt.mp4`, `-en.mp4` (not recorded yet) |
 | MySemeq - MTE | `portal_stream/portal-stream-mte.html` | `-pt.mp4`, `-en.mp4` (not recorded yet) |
-| Coletor 722 (the collector itself: 3D, then its screen) | `portal_stream/coletor-722-on-going.html` | `-pt.mp4`, `-en.mp4` (not recorded yet) |
+
+Collection manuals (folder `portal_colector/`): the same format, for what is used to collect the data. Built by `_src/portal-stream/build.py` (`"dir"` of their `manual.json`).
+
+| Manual | HTML | Videos |
+|---|---|---|
+| Coletor 722 (the collector itself: 3D, then its screen) | `portal_colector/coletor-722.html` | `-pt.mp4`, `-en.mp4` (not recorded yet) |
+| DataCollect (the mobile app) | `portal_colector/datacollect.html` | `-pt.mp4`, `-en.mp4` (not recorded yet) |
 
 Portal OnPremise manuals (folder `portal_onpremise/`): the same format, for the portal that the appliance installs. One manual per item of the top menu, one for the account settings, and OPC and MTE from end to end. They do not replace the ones of `portal_stream/` (cloud): both sets are kept.
 
@@ -50,7 +60,7 @@ cd _src
 python3 build_all.py              # the 3 HTMLs + the 6 videos
 python3 build_all.py --no-video   # only the HTMLs (seconds)
 python3 build_all.py --only gateway   # all HTMLs, videos of the gateway only (also: instalacao, tecnique)
-python3 render_video.py ../onpremise-manual-instalacao-gateway.html --so linux   # one video
+python3 render_video.py ../onpremise_instalacao/onpremise-manual-instalacao-gateway.html --so linux   # one video
 ```
 
 Needs `python3`, `google-chrome` and `ffmpeg` (`sudo apt install ffmpeg`).
@@ -70,7 +80,8 @@ Portal Stream manuals:
 ```sh
 cd _src/portal-stream
 python3 sync_portal.py      # copy CSS, fonts, icons and pt-BR texts from ../portal_stream (branch main)
-python3 build.py            # the HTMLs, into ../../portal_stream/
+python3 build.py            # the HTMLs, into ../../portal_stream/ and ../../portal_colector/
+python3 build.py datacollect   # only one
 cd .. && python3 render_video.py ../portal_stream/portal-stream-configuracoes.html   # -pt.mp4 and -en.mp4 (--lang pt|en for one)
 ```
 
@@ -111,6 +122,13 @@ Each manual is plain scripts concatenated by `build.py` into one module, with fo
     - An overlay with `data-anchor="<selector>"` is placed under that element; with `data-place="top"` it is a tooltip over it, with `data-place="menu"` a dropdown right-aligned under it.
     - The other files are the same parts as above.
   - A manual with `"stage": "device"` in its `manual.json` has no Chrome or desktop: its `screens.js` draws a three.js scene (`"three": true` inlines three.js and its addons from `assets/three/`) behind a transparent page that holds only the anchors of the boxes. The Coletor 722 manual is one; its timeline drives the 3D by keyframed channels (`kset`, `kgo`, `cam` in its `data.js`), so seeking and the video are exact.
+    - After "Ligar", the screen shows pictures of the collector's own program, not drawings. `manual/coletor-722/capture/` runs the program in a container without network, with example data only: `docker build -t coletor-capture .`, then `./run.sh <collector repository> <output folder>` (about 3 min) and `python3 pack.py <output folder>`, which writes `scr.js` (pictures, places of the items, touches). Never edit `scr.js` by hand. The system bar, the keyboard and the AnyDesk window are in `img/real/`.
+    - In the steps: `show`/`slide`/`play` change the picture, `tap`/`drag`/`type`/`keys` mark the touches (no finger is shown), `sbox` puts a box on an item of the screen.
+  - The DataCollect manual (`manual/datacollect/`) was made only from the PDF of the app; there is no app code behind it.
+    - The phone is HTML drawn from the pictures of the PDF (`screens.js`, `app/app.css`, 360 x 800, 1 dp = 1 px). Each screen is a function of the view `D.s.v`; `start`/`goTo`/`openS`/`touch`/`typeOn`/`pick` in `steps.js` change it. `icons.js` holds the Material icons.
+    - The pictures come from two versions of the app, one blue and one navy: each step uses the theme (`th`) of its picture.
+    - The English labels of the app are translations: the PDF has none. The PDF names the badge colors but shows no sample of some (obsolete, late, green).
+    - `STAGE.out` keeps the boxes beside the phone, never over it.
   - `manual/<name>/`: one folder per manual, with `manual.json`, `data.js` (parts, example data, the page of each state), `screens.js` and `steps.js`. `manual.json` may list `shared` files (loaded after `data.js`) and extra portal `css`.
   - `portal/` is a copy made by `sync_portal.py`. Never edit it by hand.
 
@@ -194,7 +212,7 @@ Screenshots of a single moment, from the HTML:
 ```sh
 google-chrome --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader \
   --window-size=1600,900 --timeout=30000 --screenshot=s.png \
-  "http://127.0.0.1:8791/onpremise-manual-instalacao-gateway.html?so=linux&step=3&at=14000"
+  "http://127.0.0.1:8791/onpremise_instalacao/onpremise-manual-instalacao-gateway.html?so=linux&step=3&at=14000"
 ```
 
 Serve the folder first with `python3 -m http.server 8791 --bind 127.0.0.1`.
